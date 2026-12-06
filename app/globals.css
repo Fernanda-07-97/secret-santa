@@ -188,15 +188,16 @@ label { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spa
 .poster2 .pcard.left { left: 7%; background: #f3ead6; box-shadow: inset 0 0 0 .8cqw #b8322a; transform: rotate(-8deg); }
 .poster2 .pcard.right { right: 7%; width: 30%; aspect-ratio: 1.3; background: #6f6a4a; color: #f3ead6; transform: rotate(6deg); box-shadow: 0 0 0 1.4cqw #e8dcc0, 0 0 0 1.8cqw rgba(0,0,0,.15); border-radius: 1cqw; outline: .5cqw dashed #e8dcc0; outline-offset: -2cqw; }
 .poster2 .pstar { position: absolute; z-index: 5; filter: drop-shadow(0 0 1cqw rgba(255,200,100,.6)); }
-.poster2 .scene { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; }
+.poster2 .scene { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; }
+.poster2 .proom { position: absolute; left: 0; top: 0; width: 100%; height: 48%; z-index: 0; opacity: .9; }
 .poster2 .fig { position: absolute; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; animation: sway var(--dur, 3.6s) ease-in-out var(--d, 0s) infinite alternate; }
-@keyframes sway { from { transform: rotate(calc(var(--tilt) * -1)); } to { transform: rotate(var(--tilt)); } }
+@keyframes sway { 0% { transform: rotate(calc(var(--tilt) * -1)) translateY(0); } 50% { transform: rotate(0deg) translateY(-.5cqw); } 100% { transform: rotate(var(--tilt)) translateY(0); } }
 /* the pasted head wobbles on its own, like a cut-out stuck on top */
 .poster2 .fig img { transform-origin: 50% 85%; animation: nod calc(var(--dur, 3.6s) * .7) ease-in-out var(--d, 0s) infinite alternate; }
-@keyframes nod { from { transform: rotate(-5deg) translateY(.4cqw); } to { transform: rotate(5deg) translateY(-.4cqw); } }
+@keyframes nod { from { transform: rotate(-3deg) translateX(-.3cqw); } to { transform: rotate(3deg) translateX(.3cqw); } }
 .poster2 .fig img { width: 100%; height: auto; display: block; position: relative; z-index: 1; filter: drop-shadow(.3cqw .6cqw .4cqw rgba(0,0,0,.35)); }
 .poster2 .fig .pbody { width: 118%; margin-top: -34%; position: relative; z-index: 2; filter: drop-shadow(.3cqw .6cqw .4cqw rgba(0,0,0,.35)); }
-.poster2 .ptable { position: absolute; left: -2%; right: -2%; width: 104%; bottom: 8%; height: 26%; z-index: 3; }
-.poster2 .pfeast { position: absolute; left: 0; width: 100%; bottom: 26%; height: 16%; z-index: 4; }
+.poster2 .ptable { position: absolute; left: 4%; width: 92%; bottom: 10%; height: 28%; z-index: 5; }
+.poster2 .pfeast { position: absolute; left: 6%; width: 88%; bottom: 17%; height: 23%; z-index: 5; }
 .poster2 .flame { animation: glow 1.4s ease-in-out infinite; }
 .poster2 .pcta { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); z-index: 8; }

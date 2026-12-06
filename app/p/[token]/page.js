@@ -78,7 +78,6 @@ export default function Participant() {
             <p className="note" style={{ marginBottom: 12 }}>Hola, {me.name}. Esta es tu invitación.</p>
             <div className="row" style={{ justifyContent: "center" }}>
               <button onClick={() => go("botas")}>Entrar</button>
-              {me.drawn && g ? <button className="green" onClick={() => setPopup(true)}>Ver a quién me tocó</button> : null}
             </div>
           </div>
         </main>
@@ -111,7 +110,7 @@ export default function Participant() {
                   <p className="note" style={{ marginTop: 10 }}>Tienes hasta el 12 de diciembre.</p>
                 </>
               )}
-              {me.drawn ? <p className="note" style={{ marginTop: 14 }}>¡Ya se hizo el sorteo! Revisa tu correo.</p> : null}
+              {me.drawn ? <p className="note" style={{ marginTop: 14 }}>¡Ya se hizo el sorteo! Tu persona secreta te llegó por correo.</p> : null}
             </div>
           </main>
         </>
@@ -167,24 +166,7 @@ export default function Participant() {
         </>
       ) : null}
 
-      {popup && g ? (
-        <div className="overlay" role="dialog" aria-modal="true" aria-label={`Te tocó ${g.name}`} onClick={(e) => e.target === e.currentTarget && setPopup(false)}>
-          <div className="pop">
-            <button className="paper close" onClick={() => setPopup(false)}>Cerrar</button>
-            <Scrap seed="pop" tone="cream" jag={2.6} tapes={[{ c: "orange", s: { top: -12, left: "30%", transform: "rotate(-5deg)" } }]} style={{ paddingTop: 40 }}>
-              <p className="h center" style={{ color: "var(--ink)" }}>Te tocó regalarle a…</p>
-              <div className="burst" style={{ margin: "14px 0 18px" }}><Starburst /><div className="photo-frame"><Cutout slug={g.slug} name={g.name} /><DateStamp /></div></div>
-              <div className="center"><CutName text={g.name} size={44} seed="pop" /></div>
-              <div style={{ marginTop: 18 }}>
-                <Scrap seed="pop-letter" tone="notebook" rotate={-1} jag={1.6} className="notebook" style={{ padding: "22px 18px" }}>
-                  {g.wishlist ? <LetterBody text={g.wishlist} from={g.name} /> : <p className="letter">Su carta todavía no llega.</p>}
-                </Scrap>
-              </div>
-              <p className="note center" style={{ marginTop: 16 }}>Shh, que sea secreto.</p>
-            </Scrap>
-          </div>
-        </div>
-      ) : null}
+      {me.drawn ? null : null}
     </>
   );
 }
