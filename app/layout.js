@@ -2,11 +2,11 @@ import "./globals.css";
 
 export const metadata = {
   title: "Intercambio navideño",
-  description: "Nuestro Secret Santa familiar",
+  description: "Nuestro intercambio familiar de Nochebuena",
   robots: { index: false, follow: false },
 };
 
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#d7263d" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#c8302c" };
 
 export default function RootLayout({ children }) {
   return (
@@ -14,7 +14,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Special+Elite&display=swap" />
       </head>
       <body>{children}</body>
     </html>

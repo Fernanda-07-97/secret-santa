@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Header, Gift } from "../lib/ui";
+import { Ransom, Scrap } from "../lib/ui";
 
 export default function Home() {
   const [code, setCode] = useState("");
@@ -14,22 +14,18 @@ export default function Home() {
   }
 
   return (
-    <>
-      <Header title="¡Intercambio navideño!">
-        <p>Escribe tu carta con lo que te gustaría recibir y descubre a quién le vas a regalar.</p>
-      </Header>
-      <main className="wrap">
-        <form className="card center" onSubmit={go}>
-          <span className="kicker">Entrar</span>
-          <h2>Abre tu link personal</h2>
-          <p className="note">Te lo mandamos por WhatsApp o correo. Si solo tienes el código, pégalo aquí.</p>
-          <div className="row" style={{ marginTop: 14, justifyContent: "center" }}>
-            <input aria-label="Tu código" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Tu código o link" style={{ flex: "1 1 220px", maxWidth: 420 }} />
+    <main className="wrap">
+      <Ransom text="INTERCAMBIO NAVIDEÑO" />
+      <Scrap seed="home" tone="white" rotate={-1.2} tapes={[{ c: "orange", s: { top: -12, left: "40%", transform: "rotate(-4deg)" } }]}>
+        <form onSubmit={go}>
+          <p className="big">Abre tu link personal</p>
+          <p className="type">Te lo mandamos por correo o WhatsApp. Si solo tienes el código, pégalo aquí.</p>
+          <div className="row" style={{ marginTop: 14 }}>
+            <input aria-label="Tu código" value={code} onChange={(e) => setCode(e.target.value)} placeholder="tu código o link" style={{ flex: "1 1 220px" }} />
             <button type="submit">Entrar</button>
           </div>
         </form>
-        <Gift opened={false} hint="" colors={["#1b8a5a", "#ff6fae"]} onOpen={() => document.querySelector("input")?.focus()} />
-      </main>
-    </>
+      </Scrap>
+    </main>
   );
 }

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { rpc } from "../../../lib/api";
-import { Header, confetti } from "../../../lib/ui";
+import { Ransom, Scrap } from "../../../lib/ui";
 
 const ERR = {
   not_allowed: "Este link de organizador no es válido.",
@@ -33,9 +33,8 @@ function Person({ p, i, people, drawn, admin, origin, onChange, setMsg }) {
 
   return (
     <div className="person">
-      <div className="who">
-        <span className="avatar" style={{ background: AV[i % AV.length] }}>{(p.name[0] || "?").toUpperCase()}</span>
-        <div style={{ flex: 1 }}><h3 style={{ fontSize: 22 }}>{p.name}</h3></div>
+      <div className="row" style={{ justifyContent: "space-between" }}>
+                <div><h3 className="marker" style={{ fontSize: 22, margin: 0 }}>{p.name}</h3>{p.family ? <span className="note">familia {p.family}</span> : null}</div>
         <span className={`pill ${p.has_wishlist ? "done" : ""}`}>{p.has_wishlist ? "Carta enviada" : "Sin carta aún"}</span>
       </div>
       <div className="grid2">
@@ -50,11 +49,11 @@ function Person({ p, i, people, drawn, admin, origin, onChange, setMsg }) {
         </div>
       </div>
       <div className="row">
-        <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(invite)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        {p.email ? <a className="btn ghost" href={`mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent("Tu link del intercambio navideño")}&body=${encodeURIComponent(invite)}`}>Correo</a> : null}
-        <button className="ghost" onClick={copy}>Copiar link</button>
-        {p.has_wishlist ? <button className="ghost" onClick={() => twice("unlock", () => call("admin_unlock_wishlist", { p_id: p.id }))}>{sure === "unlock" ? "¿Borrar su carta?" : "Dejar que la reescriba"}</button> : null}
-        {!drawn ? <button className="ghost" onClick={() => twice("rm", () => call("admin_remove", { p_id: p.id }))}>{sure === "rm" ? "¿Segura?" : "Quitar"}</button> : null}
+        <a className="btn sm" href={`https://wa.me/?text=${encodeURIComponent(invite)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        {p.email ? <a className="btn paper sm" href={`mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent("Tu link del intercambio navideño")}&body=${encodeURIComponent(invite)}`}>Correo</a> : null}
+        <button className="paper sm" onClick={copy}>Copiar link</button>
+        {p.has_wishlist ? <button className="paper sm" onClick={() => twice("unlock", () => call("admin_unlock_wishlist", { p_id: p.id }))}>{sure === "unlock" ? "¿Borrar su carta?" : "Dejar que la reescriba"}</button> : null}
+        {!drawn ? <button className="paper sm" onClick={() => twice("rm", () => call("admin_remove", { p_id: p.id }))}>{sure === "rm" ? "¿Segura?" : "Quitar"}</button> : null}
       </div>
     </div>
   );
@@ -93,8 +92,8 @@ export default function Admin() {
     if (await call("admin_add", { p_name: newName, p_email: newEmail })) { setNewName(""); setNewEmail(""); }
   }
 
-  if (error) return (<><Header title="Organizadora" /><main className="wrap"><div className="card center"><p className="err">{error}</p></div></main></>);
-  if (!data) return (<><Header title="Organizadora" /><main className="wrap"><p className="note center">Cargando…</p></main></>);
+  if (error) return (<main className="wrap"><Ransom text="ORGANIZADORA" /><Scrap seed="e"><p className="err center">{error}</p></Scrap></main>);
+  if (!data) return (<main className="wrap"><Ransom text="ORGANIZADORA" /><p className="note center">Cargando…</p></main>);
 
   const people = data.participants;
   const drawn = !!data.settings.drawn_at;
@@ -102,40 +101,33 @@ export default function Admin() {
 
   return (
     <>
-      <Header title={`${data.settings.event_name}: organizadora`}>
-        <div className="stats">
-          <div className="stat"><b>{people.length}</b>personas</div>
-          <div className="stat"><b>{withList}</b>cartas</div>
-          <div className="stat"><b>{drawn ? "Sí" : "No"}</b>sorteo</div>
-        </div>
-      </Header>
       <main className="wrap">
+        <Ransom text="ORGANIZADORA" />
+        <p className="marker center" style={{ fontSize: 22, margin: 0 }}>{people.length} personas · {withList} cartas · {drawn ? "sorteo hecho" : "sin sorteo"}</p>
         {msg ? <div className="warn" role="status">{msg}</div> : null}
 
-        <section className="card pink">
-          <span className="kicker">El sorteo</span>
-          <h2>{drawn ? "¡Nombres sorteados!" : "Sortear nombres"}</h2>
+        <Scrap seed="a-draw" tone="pink" rotate={-0.6} tapes={[{ c: "blue", s: { top: -12, left: 24, transform: "rotate(-4deg)" } }]}>
+                    <h2 className="h">{drawn ? "¡Nombres sorteados!" : "Sortear nombres"}</h2>
           {drawn ? (
             <>
               <p className="ok">Sorteo hecho el {new Date(data.settings.drawn_at).toLocaleDateString("es-MX", { day: "numeric", month: "long" })}.</p>
-              <p className="note">Cada quien abre su regalo en su propio link. Aquí nunca se muestran las parejas, así que tú también puedes jugar.</p>
-              <button className="ghost" onClick={() => twice("reset", () => call("admin_reset_draw", {}, "Sorteo deshecho. Puedes editar el grupo y sortear otra vez."))}>
+              <p className="note">Cada quien ve su invitación y su persona en su propio link. Aquí nunca se muestran las parejas, así que tú también puedes jugar.</p>
+              <button className="paper sm" onClick={() => twice("reset", () => call("admin_reset_draw", {}, "Sorteo deshecho. Puedes editar el grupo y sortear otra vez."))}>
                 {sure === "reset" ? "¿Deshacer? Todos pierden su persona" : "Deshacer sorteo"}
               </button>
             </>
           ) : (
             <>
-              <p className="note">Nadie se saca a sí mismo ni a quien esté en "No emparejar con". Puedes sortear aunque falten cartas: cada carta aparece en cuanto la envían.</p>
-              <button className="red" disabled={people.length < 3} onClick={() => twice("draw", async () => { if (await call("admin_draw", {}, "¡Listo! Ya todos pueden abrir su regalo en su link.")) confetti(); })}>
+              <p className="note">El sorteo se hace solo cuando llega la última carta. Nadie se saca a sí mismo, a su familia ni a su pareja. Usa este botón solo si quieres sortear antes de que lleguen todas.</p>
+              <button disabled={people.length < 3} onClick={() => twice("draw", async () => { if (await call("admin_draw", {}, "¡Listo! Ya todos pueden ver su invitación en su link.")); })}>
                 {sure === "draw" ? `¿Sortear entre ${people.length} personas?` : "Sortear nombres"}
               </button>
             </>
           )}
-        </section>
+        </Scrap>
 
-        <section className="card green">
-          <span className="kicker">Participantes</span>
-          <h2>Quién juega</h2>
+        <Scrap seed="a-people" tone="white" rotate={0.4} tapes={[{ c: "orange", s: { top: -12, right: 30, transform: "rotate(4deg)" } }]}>
+                    <h2 className="h">Quién juega</h2>
           <p className="note">Manda a cada quien su propio link: es su entrada. Quien tenga el link ve a quién le tocó esa persona, así que mándalo solo a ella.</p>
           {!drawn ? (
             <form className="row" onSubmit={add} style={{ margin: "14px 0 4px" }}>
@@ -149,11 +141,10 @@ export default function Admin() {
               <Person key={p.id + p.name + p.email + p.avoid_id + p.has_wishlist} p={p} i={i} people={people} drawn={drawn} admin={token} origin={origin} onChange={load} setMsg={setMsg} />
             )) : <p className="note">Todavía no hay nadie.</p>}
           </div>
-        </section>
+        </Scrap>
 
-        <section className="card gold">
-          <span className="kicker">Detalles</span>
-          <h2>El intercambio</h2>
+        <Scrap seed="a-details" tone="kraft" rotate={-0.4}>
+                    <h2 className="h">El intercambio</h2>
           <div className="grid2" style={{ marginTop: 10 }}>
             <div><label>Nombre</label><input value={settings.event_name} onChange={(e) => setSettings({ ...settings, event_name: e.target.value })} /></div>
             <div><label>Fecha del intercambio</label><input value={settings.event_date} placeholder="24 de diciembre" onChange={(e) => setSettings({ ...settings, event_date: e.target.value })} /></div>
@@ -162,7 +153,7 @@ export default function Admin() {
           <div className="row" style={{ marginTop: 16 }}>
             <button onClick={() => call("admin_save_settings", { p_name: settings.event_name, p_date: settings.event_date, p_note: settings.note }, "Detalles guardados.")}>Guardar detalles</button>
           </div>
-        </section>
+        </Scrap>
 
         <p className="note center">Guarda este link de organizadora en privado: con él se puede administrar todo el grupo.</p>
       </main>
