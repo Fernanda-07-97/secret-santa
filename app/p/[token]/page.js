@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { rpc, lines } from "../../../lib/api";
-import { Scrap, LetterBody, Cutout, Garland, Banner, CutName, Stocking, SockDefs, DateStamp, Typewriter } from "../../../lib/ui";
+import { Scrap, LetterBody, Cutout, Garland, Banner, CutName, Stocking, SockDefs, DateStamp, Typewriter, Starburst } from "../../../lib/ui";
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -154,9 +154,9 @@ export default function Participant() {
         <div className="overlay" role="dialog" aria-modal="true" aria-label={`Te tocó ${g.name}`} onClick={(e) => e.target === e.currentTarget && closePopup()}>
           <div className="pop">
             <button className="paper close" onClick={closePopup}>Cerrar</button>
-            <Scrap seed="pop" tone="white" jag={2.6} tapes={[{ c: "orange", s: { top: -12, left: "30%", transform: "rotate(-5deg)" } }]} style={{ paddingTop: 40 }}>
+            <Scrap seed="pop" tone="cream" jag={2.6} tapes={[{ c: "orange", s: { top: -12, left: "30%", transform: "rotate(-5deg)" } }]} style={{ paddingTop: 40 }}>
               <p className="h center" style={{ color: "var(--ink)" }}>Te tocó regalarle a…</p>
-              <div style={{ margin: "14px 0 18px" }}><div className="photo-frame"><Cutout slug={g.slug} name={g.name} /><DateStamp /></div></div>
+              <div className="burst" style={{ margin: "14px 0 18px" }}><Starburst /><div className="photo-frame"><Cutout slug={g.slug} name={g.name} /><DateStamp /></div></div>
               <div className="center"><CutName text={g.name} size={48} seed="pop" /></div>
               <div style={{ marginTop: 18 }}>
                 <Scrap seed="pop-letter" tone="notebook" rotate={-1} jag={1.6} className="notebook" style={{ padding: "22px 18px" }}>
