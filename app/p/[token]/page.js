@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { rpc, lines } from "../../../lib/api";
-import { Ransom, Scrap, LetterBody, Cutout } from "../../../lib/ui";
+import { Scrap, LetterBody, Cutout, Garland, Banner, CutName, Stocking, SockDefs, DateStamp } from "../../../lib/ui";
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -60,7 +60,8 @@ export default function Participant() {
   if (error || !me) {
     return (
       <main className="wrap">
-        <Ransom text="NAVIDAD" />
+        <Garland />
+        <Banner />
         <Scrap seed="load" tone="white" rotate={-1}>
           <p className={error ? "err center" : "note center"}>{error || "Cargando…"}</p>
         </Scrap>
@@ -76,8 +77,10 @@ export default function Participant() {
 
   return (
     <>
+      <SockDefs />
+      <Garland />
       <main className="wrap">
-        <Ransom text={me.drawn ? "NOCHE BUENA" : "INTERCAMBIO NAVIDEÑO"} />
+        <Banner text={me.drawn ? "NOCHE BUENA" : "FELIZ NAVIDAD"} />
 
         {me.drawn && g ? (
           <Scrap seed="invite" tone="gingham" rotate={-1.5} jag={3} tapes={[{ c: "orange", s: { top: -12, left: "38%", transform: "rotate(-4deg)" } }]}>
@@ -95,7 +98,8 @@ export default function Participant() {
         ) : (
           <Scrap seed="hello" tone="gingham" rotate={-2} jag={3} tapes={[{ c: "orange", s: { top: -12, left: "12%", transform: "rotate(-6deg)" } }]}>
             <Scrap seed="hello-in" tone="white" rotate={3} style={{ padding: "20px 22px", maxWidth: 520 }}>
-              <p className="big">¡Hola, {me.name}!</p>
+              <p className="big" style={{ marginBottom: 10 }}>¡Hola,</p>
+              <CutName text={me.name + "!"} size={40} />
               <p className="marker red-ink" style={{ fontSize: 22, margin: "8px 0 0" }}>¿Qué te gustaría que te trajera Santa?</p>
             </Scrap>
           </Scrap>
@@ -139,7 +143,10 @@ export default function Participant() {
           <Scrap seed="progress" tone="pink" rotate={-1} tapes={[{ c: "blue", s: { top: -12, left: 24, transform: "rotate(-4deg)" } }]}>
             <p className="h">Van {done} de {total} cartas</p>
             <p className="type" style={{ margin: 0 }}>Cuando lleguen todas, se hace el sorteo y te mandamos un correo con tu invitación y tu persona secreta.</p>
-            <div className="names">{(me.progress || []).map((p, i) => <span key={i} className={p.done ? "done" : ""}>{p.done ? "✓ " : ""}{p.name}</span>)}</div>
+            <div className="mantel">
+              <div className="socks">{(me.progress || []).map((p, i) => <Stocking key={i} i={i} name={p.name.replace(/^Abuel(it)?[oa] /, "")} filled={p.done} />)}</div>
+            </div>
+            <p className="note" style={{ margin: "8px 0 0" }}>Las botas con regalito ya mandaron su carta.</p>
           </Scrap>
         ) : null}
       </main>
@@ -150,8 +157,8 @@ export default function Participant() {
             <button className="paper close" onClick={closePopup}>Cerrar</button>
             <Scrap seed="pop" tone="white" jag={2.6} tapes={[{ c: "orange", s: { top: -12, left: "30%", transform: "rotate(-5deg)" } }]} style={{ paddingTop: 40 }}>
               <p className="marker center" style={{ fontSize: 22, margin: 0 }}>Te tocó regalarle a…</p>
-              <div style={{ margin: "14px 0 4px" }}><Cutout slug={g.slug} name={g.name} /></div>
-              <p className="big red-ink center" style={{ fontSize: "clamp(40px, 10vw, 60px)" }}>{g.name}</p>
+              <div style={{ margin: "14px 0 18px" }}><div className="photo-frame"><Cutout slug={g.slug} name={g.name} /><DateStamp /></div></div>
+              <div className="center"><CutName text={g.name} size={48} seed="pop" /></div>
               <div style={{ marginTop: 18 }}>
                 <Scrap seed="pop-letter" tone="notebook" rotate={-1} jag={1.6} className="notebook" style={{ padding: "22px 18px" }}>
                   {g.wishlist ? <LetterBody text={g.wishlist} from={g.name} /> : <p className="letter">Su carta todavía no llega.</p>}

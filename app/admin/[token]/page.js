@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { rpc } from "../../../lib/api";
-import { Ransom, Scrap } from "../../../lib/ui";
+import { Ransom, Scrap, Garland } from "../../../lib/ui";
 
 const ERR = {
   not_allowed: "Este link de organizador no es válido.",
@@ -101,6 +101,7 @@ export default function Admin() {
 
   return (
     <>
+      <Garland />
       <main className="wrap">
         <Ransom text="ORGANIZADORA" />
         <p className="marker center" style={{ fontSize: 22, margin: 0 }}>{people.length} personas · {withList} cartas · {drawn ? "sorteo hecho" : "sin sorteo"}</p>

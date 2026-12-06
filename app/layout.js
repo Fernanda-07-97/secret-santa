@@ -14,7 +14,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Special+Elite&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Abril+Fatface&family=Archivo+Black&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Special+Elite&display=swap" />
       </head>
       <body>{children}</body>
     </html>

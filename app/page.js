@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Ransom, Scrap } from "../lib/ui";
+import { Scrap, Garland, Banner } from "../lib/ui";
 
 export default function Home() {
   const [code, setCode] = useState("");
@@ -14,8 +14,10 @@ export default function Home() {
   }
 
   return (
+    <>
+    <Garland />
     <main className="wrap">
-      <Ransom text="INTERCAMBIO NAVIDEÑO" />
+      <Banner />
       <Scrap seed="home" tone="white" rotate={-1.2} tapes={[{ c: "orange", s: { top: -12, left: "40%", transform: "rotate(-4deg)" } }]}>
         <form onSubmit={go}>
           <p className="big">Abre tu link personal</p>
@@ -27,5 +29,6 @@ export default function Home() {
         </form>
       </Scrap>
     </main>
+    </>
   );
 }
