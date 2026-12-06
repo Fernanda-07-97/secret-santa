@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Header, Gift } from "../lib/ui";
 
 export default function Home() {
   const [code, setCode] = useState("");
@@ -8,27 +9,26 @@ export default function Home() {
 
   function go(e) {
     e.preventDefault();
-    const c = code.trim().split("/").pop();
+    const c = code.trim().split("/").filter(Boolean).pop();
     if (c) router.push(`/p/${encodeURIComponent(c)}`);
   }
 
   return (
     <>
-      <header className="top">
-        <div className="wrap">
-          <h1>Secret Santa</h1>
-          <p>Entra con tu link personal para escribir tu lista de deseos y ver a quién le vas a regalar.</p>
-        </div>
-      </header>
+      <Header title="¡Intercambio navideño!">
+        <p>Escribe tu carta con lo que te gustaría recibir y descubre a quién le vas a regalar.</p>
+      </Header>
       <main className="wrap">
-        <form className="card tag" onSubmit={go}>
-          <h2>Entrar</h2>
-          <p className="note">Abre el link que te mandaron. Si solo tienes el código, pégalo aquí.</p>
-          <div className="row" style={{ marginTop: 12 }}>
-            <input aria-label="Tu código" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Tu código o link" style={{ flex: 1, minWidth: 200 }} />
+        <form className="card center" onSubmit={go}>
+          <span className="kicker">Entrar</span>
+          <h2>Abre tu link personal</h2>
+          <p className="note">Te lo mandamos por WhatsApp o correo. Si solo tienes el código, pégalo aquí.</p>
+          <div className="row" style={{ marginTop: 14, justifyContent: "center" }}>
+            <input aria-label="Tu código" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Tu código o link" style={{ flex: "1 1 220px", maxWidth: 420 }} />
             <button type="submit">Entrar</button>
           </div>
         </form>
+        <Gift opened={false} hint="" colors={["#1b8a5a", "#ff6fae"]} onOpen={() => document.querySelector("input")?.focus()} />
       </main>
     </>
   );

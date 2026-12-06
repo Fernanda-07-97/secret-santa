@@ -2,24 +2,16 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { rpc, lines } from "../../../lib/api";
+import { Header, Gift, Envelope, Letter, confetti } from "../../../lib/ui";
 
-function Item({ text }) {
-  const parts = text.split(/(https:\/\/\S+)/g);
-  return (
-    <li>
-      {parts.map((p, i) =>
-        p.startsWith("https://") ? (
-          <a key={i} href={p} target="_blank" rel="noopener noreferrer">{p}</a>
-        ) : (
-          <span key={i}>{p}</span>
-        )
-      )}
-    </li>
-  );
-}
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
 
-function Wishlist({ text }) {
-  return <ul className="list">{lines(text).map((l, i) => <Item key={i} text={l} />)}</ul>;
+function Shell({ children }) {
+  return (<><Header title="¡Intercambio navideño!" /><main className="wrap">{children}</main></>);
 }
 
 export default function Participant() {
@@ -30,125 +22,130 @@ export default function Participant() {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [opened, setOpened] = useState(false);
+  const [theirEnv, setTheirEnv] = useState(false);
+  const [myEnv, setMyEnv] = useState(false);
+  const [stamp, setStamp] = useState(false);
 
   async function load() {
-    try {
-      setMe(await rpc("me", { p_token: token }));
-      setError("");
-    } catch (e) {
-      setError(e.code === "not_found" ? "Este link no es válido. Pídele a quien organiza tu link personal." : "No pudimos cargar tu página. Intenta de nuevo en un momento.");
-    }
+    try { setMe(await rpc("me", { p_token: token })); setError(""); }
+    catch (e) { setError(e.code === "not_found" ? "Este link no es válido. Pídele a quien organiza tu link personal." : "No pudimos cargar tu página. Intenta de nuevo en un momento."); }
   }
 
   useEffect(() => {
     load();
-    try { const d = localStorage.getItem("wish-" + token); if (d) setDraft(d); } catch {}
+    const d = store.get("wish-" + token); if (d) setDraft(d);
+    if (store.get("opened-" + token)) setOpened(true);
   }, [token]);
 
-  function edit(v) {
-    setDraft(v);
-    setConfirming(false);
-    try { localStorage.setItem("wish-" + token, v); } catch {}
+  function edit(v) { setDraft(v); setConfirming(false); store.set("wish-" + token, v); }
+
+  function openGift() {
+    if (opened) return;
+    setOpened(true);
+    store.set("opened-" + token, "1");
+    setTimeout(() => confetti(), 400);
   }
 
   async function submit() {
-    setBusy(true);
-    setMsg("");
+    setBusy(true); setMsg("");
     try {
       await rpc("submit_wishlist", { p_token: token, p_wishlist: draft });
-      try { localStorage.removeItem("wish-" + token); } catch {}
+      store.del("wish-" + token);
+      setMyEnv(true); setStamp(false);
       await load();
+      setTimeout(() => { setMyEnv(false); setStamp(true); }, 700);
+      setTimeout(() => confetti(50), 1100);
     } catch (e) {
-      setMsg(e.code === "already_submitted" ? "Tu lista ya estaba enviada." : e.code === "empty" ? "Escribe al menos una idea." : "No se pudo enviar. Intenta otra vez.");
+      setMsg(e.code === "already_submitted" ? "Tu carta ya estaba enviada." : e.code === "empty" ? "Escribe al menos un deseo." : "No se pudo enviar. Intenta otra vez.");
       await load();
     }
-    setBusy(false);
-    setConfirming(false);
+    setBusy(false); setConfirming(false);
   }
 
-  if (error) {
-    return (
-      <>
-        <header className="top"><div className="wrap"><h1>Secret Santa</h1></div></header>
-        <main className="wrap"><div className="card"><p className="err">{error}</p></div></main>
-      </>
-    );
-  }
-  if (!me) {
-    return (
-      <>
-        <header className="top"><div className="wrap"><h1>Secret Santa</h1></div></header>
-        <main className="wrap"><p className="note">Cargando…</p></main>
-      </>
-    );
-  }
+  if (error) return <Shell><div className="card center"><p className="err">{error}</p></div></Shell>;
+  if (!me) return <Shell><p className="note center">Cargando…</p></Shell>;
 
   const submitted = !!me.wishlist_at;
   const count = lines(draft).length;
+  const g = me.giftee;
+
+  const giftCard = (
+    <section className="card pink center" key="gift">
+      <span className="kicker">El sorteo</span>
+      <h2>{me.drawn && g ? (opened ? "¡Te tocó!" : "Tienes un regalo esperando") : "Tu persona secreta"}</h2>
+      {me.drawn && g ? (
+        <>
+          <Gift opened={opened} onOpen={openGift} name={g.name} />
+          {opened ? (
+            <div style={{ marginTop: 10 }}>
+              <p className="note">Shh, que sea secreto.</p>
+              {g.wishlist ? (
+                <>
+                  <Envelope open={theirEnv} onClick={() => setTheirEnv(!theirEnv)} peek={g.wishlist} initial={g.name[0]} label={theirEnv ? "Toca para cerrar" : `La carta de ${g.name}: toca para abrirla`} />
+                  {theirEnv ? <div style={{ textAlign: "left", marginTop: 16 }}><Letter to="Querido Santa Secreto:" from={g.name} text={g.wishlist} /></div> : null}
+                </>
+              ) : (
+                <div className="warn" style={{ marginTop: 14 }}>La carta de {g.name} todavía no llega. Vuelve a revisar en unos días.</div>
+              )}
+            </div>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <Gift opened={false} onOpen={() => {}} colors={["#3fb6ff", "#ffc23d"]} hint="" />
+          <p className="note" style={{ marginTop: 16 }}>Todavía no se hace el sorteo. Cuando esté listo, aquí vas a abrir tu regalo y descubrir a quién le regalas.</p>
+        </>
+      )}
+    </section>
+  );
+
+  const letterCard = (
+    <section className="card green" key="letter">
+      <span className="kicker">Tu carta</span>
+      <h2>{submitted ? "Tu carta ya va en camino" : "Escribe tu carta de deseos"}</h2>
+      {submitted ? (
+        <>
+          <Envelope open={myEnv} stamp={stamp} onClick={() => setMyEnv(!myEnv)} peek={me.wishlist} initial={me.name[0]} label={myEnv ? "Toca para cerrar" : "Sellada y enviada. Toca para leerla."} />
+          {myEnv ? <div style={{ marginTop: 16 }}><Letter to="Querido Santa Secreto:" from={me.name} text={me.wishlist} /></div> : null}
+          <p className="note center">Ya no se puede cambiar, así quien te regale puede comprar con calma.</p>
+        </>
+      ) : (
+        <>
+          <p className="note">Un deseo por renglón. Puedes pegar links de tiendas.</p>
+          <div className="warn" style={{ margin: "10px 0 16px" }}>Solo la puedes enviar <b>una vez</b>. Después ya no se puede editar, así que revísala bien.</div>
+          <div className="letter">
+            <div className="salute">Querido Santa Secreto:</div>
+            <div>Este año me encantaría…</div>
+            <textarea aria-label="Mis deseos" value={draft} onChange={(e) => edit(e.target.value)} maxLength={5000}
+              placeholder={"Un libro de cocina\nCalcetines navideños\nhttps://..."} />
+            <div className="sign">Con cariño, {me.name}</div>
+          </div>
+          <div className="row" style={{ marginTop: 18, justifyContent: "center" }}>
+            {!confirming ? (
+              <button className="red" disabled={!count || busy} onClick={() => setConfirming(true)}>Sellar y enviar mi carta</button>
+            ) : (
+              <>
+                <button className="red" disabled={busy} onClick={submit}>{busy ? "Enviando…" : `Sí, enviar ${count} ${count === 1 ? "deseo" : "deseos"}`}</button>
+                <button className="ghost" disabled={busy} onClick={() => setConfirming(false)}>Seguir escribiendo</button>
+              </>
+            )}
+          </div>
+          {confirming ? <p className="note center">¿Lista/o? Después ya no la podrás cambiar.</p> : null}
+          {msg ? <p className="err center">{msg}</p> : null}
+        </>
+      )}
+    </section>
+  );
 
   return (
     <>
-      <header className="top">
-        <div className="wrap">
-          <h1>¡Hola, {me.name}!</h1>
-          <p>{me.event_name}{me.event_date ? ` · ${me.event_date}` : ""}</p>
-          {me.note ? <p>{me.note}</p> : null}
-        </div>
-      </header>
+      <Header title={`¡Hola, ${me.name}!`}>
+        <p>{me.event_name}{me.event_date ? ` · ${me.event_date}` : ""}</p>
+        {me.note ? <p>{me.note}</p> : null}
+      </Header>
       <main className="wrap">
-        <section className="card tag">
-          <h2>Tu persona</h2>
-          {me.drawn && me.giftee ? (
-            <>
-              <p className="note" style={{ margin: 0 }}>Te tocó regalarle a</p>
-              <div className="big">{me.giftee.name}</div>
-              {me.giftee.wishlist ? (
-                <>
-                  <strong>Su lista de deseos</strong>
-                  <Wishlist text={me.giftee.wishlist} />
-                </>
-              ) : (
-                <p className="note">Todavía no ha enviado su lista. Vuelve a revisar en unos días.</p>
-              )}
-              <p className="note" style={{ marginTop: 16 }}>Shh, que sea secreto.</p>
-            </>
-          ) : (
-            <p className="note">Todavía no se sortean los nombres. Cuando se haga el sorteo, aquí vas a ver a quién le regalas y su lista.</p>
-          )}
-        </section>
-
-        <section className="card tag">
-          <h2>Tu lista de deseos</h2>
-          {submitted ? (
-            <>
-              <p className="ok" style={{ margin: 0 }}>Lista enviada</p>
-              <Wishlist text={me.wishlist} />
-              <p className="note">Ya no se puede cambiar, así quien te regale puede comprar con calma.</p>
-            </>
-          ) : (
-            <>
-              <p className="note">Escribe una idea por línea. Puedes pegar links de tiendas.</p>
-              <div className="warn" style={{ margin: "10px 0 14px" }}>
-                Solo puedes enviarla <strong>una vez</strong>. Después ya no se puede editar, así que revísala bien.
-              </div>
-              <label htmlFor="wish">Mis ideas</label>
-              <textarea id="wish" value={draft} onChange={(e) => edit(e.target.value)} maxLength={5000}
-                placeholder={"Un libro de cocina mexicana\nCalcetines divertidos\nhttps://..."} />
-              <div className="row" style={{ marginTop: 12 }}>
-                {!confirming ? (
-                  <button disabled={!count || busy} onClick={() => setConfirming(true)}>Enviar mi lista</button>
-                ) : (
-                  <>
-                    <button disabled={busy} onClick={submit}>{busy ? "Enviando…" : `Sí, enviar ${count} ${count === 1 ? "idea" : "ideas"}`}</button>
-                    <button className="ghost" disabled={busy} onClick={() => setConfirming(false)}>Seguir editando</button>
-                  </>
-                )}
-              </div>
-              {confirming ? <p className="note">¿Segura/o? Después ya no la podrás cambiar.</p> : null}
-              {msg ? <p className="err">{msg}</p> : null}
-            </>
-          )}
-        </section>
+        {me.drawn ? [giftCard, letterCard] : [letterCard, giftCard]}
       </main>
     </>
   );
