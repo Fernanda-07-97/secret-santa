@@ -134,7 +134,7 @@ export default function Participant() {
           </>
         ) : (
           <Scrap seed="sent" tone="notebook" rotate={0.8} jag={1.6} className="notebook" tapes={[{ c: "red", s: { top: -12, left: "40%", transform: "rotate(-3deg)" } }]}>
-            <div style={{ position: "absolute", right: -4, bottom: -10, zIndex: 4 }}><span className={`stamp ${justSent ? "pop" : ""}`}>ENVIADA</span></div>
+            <div style={{ position: "absolute", right: 4, top: -22, zIndex: 4 }}><span className={`stamp ${justSent ? "pop" : ""}`}>ENVIADA</span></div>
             <LetterBody text={me.wishlist} from={me.name} />
           </Scrap>
         )}
