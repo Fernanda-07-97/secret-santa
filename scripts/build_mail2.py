@@ -12,7 +12,7 @@ def build(d, srcs):
                 s = d["suggestions"][j]
                 cells += f'<td width="50%" align="center" valign="top"><a href="{e(s["url"])}" target="_blank"><img src="{cards[j]}" width="270" alt="{e(s["title"])}, {e(s["store"])}" style="display:block;width:100%;max-width:270px;height:auto;border:0"></a></td>'
             else:
-                cells += '<td width="50%"></td>'
+                cells = cells.replace('<td width="50%"', '<td colspan="2" width="100%"', 1)
         rows += f"<tr>{cells}</tr>"
     links = "".join(f'<li style="margin:0 0 4px"><a href="{e(s["url"])}" style="color:#b8322a">{e(s["title"])}</a> · {e(s["store"])}</li>' for s in d["suggestions"])
     return f'''<!DOCTYPE html><html><body style="margin:0;background:#f3ead6;padding:20px 0">

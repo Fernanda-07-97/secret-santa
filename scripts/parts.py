@@ -1,5 +1,6 @@
 """Render the letter and the gift-idea cards as paper-cut images for the draw email."""
 import json, sys, html, random
+from icons2 import ICONS2, DEFS
 from playwright.sync_api import sync_playwright
 
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Abril+Fatface&display=swap" rel="stylesheet">'
@@ -49,7 +50,7 @@ def card_html(i, s):
 svg{{width:150px;height:130px;display:block;margin:0 auto 6px}}
 .n{{font-size:16px;line-height:21px;min-height:42px}} .st{{font-size:12px;color:#5e574b;margin-top:6px;line-height:16px}}
 .go{{display:inline-block;margin-top:10px;font-size:13px;background:#b8322a;color:#fff;padding:5px 14px 3px;border-radius:20px;border:2px solid #1d1b17}}</style></head>
-<body><div class="wrap" id="x"><div class="t"></div><div class="sh"><div class="c"><svg viewBox="0 0 200 160">{ICONS[s["icon"]]}</svg>
+<body><div class="wrap" id="x"><div class="t"></div><div class="sh"><div class="c"><svg viewBox="0 0 200 160">{DEFS}{ICONS2[s["icon"]]}</svg>
 <div class="n">{html.escape(s["title"])}</div><div class="st">{html.escape(s["store"])}</div><div class="go">Ver aquí →</div></div></div></div></body></html>'''
 
 def render(d, prefix):
