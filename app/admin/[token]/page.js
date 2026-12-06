@@ -18,7 +18,7 @@ function Person({ p, i, people, drawn, admin, origin, onChange, setMsg }) {
   const [email, setEmail] = useState(p.email);
   const [sure, setSure] = useState("");
   const link = `${origin}/p/${p.token}`;
-  const invite = `¡Hola ${p.name}! 🎄 Este es tu link personal para nuestro intercambio navideño. Ahí escribes tu carta de deseos y, después del sorteo, abres tu regalo para ver a quién le regalas: ${link}`;
+  const invite = `¡Hola ${p.name}! 🎄 Este es tu link personal para el Amico Segreto · Natale 2026. Ahí ves la invitación y escribes tu carta para Santa antes del 12 de diciembre: ${link}`;
 
   async function call(fn, args) {
     try { await rpc(fn, { p_admin: admin, ...args }); await onChange(); }
@@ -112,14 +112,14 @@ export default function Admin() {
           {drawn ? (
             <>
               <p className="ok">Sorteo hecho el {new Date(data.settings.drawn_at).toLocaleDateString("es-MX", { day: "numeric", month: "long" })}.</p>
-              <p className="note">Cada quien ve su invitación y su persona en su propio link. Aquí nunca se muestran las parejas, así que tú también puedes jugar.</p>
+              <p className="note">Cada quien recibe a su persona por correo. Aquí nunca se muestran las parejas, así que tú también puedes jugar.</p>
               <button className="paper sm" onClick={() => twice("reset", () => call("admin_reset_draw", {}, "Sorteo deshecho. Puedes editar el grupo y sortear otra vez."))}>
                 {sure === "reset" ? "¿Deshacer? Todos pierden su persona" : "Deshacer sorteo"}
               </button>
             </>
           ) : (
             <>
-              <p className="note">El sorteo se hace solo cuando llega la última carta. Nadie se saca a sí mismo, a su familia ni a su pareja. Usa este botón solo si quieres sortear antes de que lleguen todas.</p>
+              <p className="note">Nadie se saca a sí mismo, a su familia ni a su pareja. El sorteo lo hace Claude cuando se lo pidas, junto con los correos de cada quien. Usa este botón solo si quieres sortear tú sin enviar correos.</p>
               <button disabled={people.length < 3} onClick={() => twice("draw", async () => { if (await call("admin_draw", {}, "¡Listo! Ya todos pueden ver su invitación en su link.")); })}>
                 {sure === "draw" ? `¿Sortear entre ${people.length} personas?` : "Sortear nombres"}
               </button>
@@ -129,7 +129,7 @@ export default function Admin() {
 
         <Scrap seed="a-people" tone="white" rotate={0.4} tapes={[{ c: "orange", s: { top: -12, right: 30, transform: "rotate(4deg)" } }]}>
                     <h2 className="h">Quién juega</h2>
-          <p className="note">Manda a cada quien su propio link: es su entrada. Quien tenga el link ve a quién le tocó esa persona, así que mándalo solo a ella.</p>
+          <p className="note">Manda a cada quien su propio link: es su entrada para escribir su carta. En el sitio nadie puede ver la carta de nadie más.</p>
           {!drawn ? (
             <form className="row" onSubmit={add} style={{ margin: "14px 0 4px" }}>
               <input aria-label="Nombre" placeholder="Nombre" value={newName} onChange={(e) => setNewName(e.target.value)} style={{ flex: "1 1 160px" }} />

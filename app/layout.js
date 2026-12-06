@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Intercambio navideño",
+  title: "Amico Segreto · Natale 2026",
   description: "Nuestro intercambio familiar de Nochebuena",
   robots: { index: false, follow: false },
 };
