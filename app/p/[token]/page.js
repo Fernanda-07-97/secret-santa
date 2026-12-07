@@ -84,7 +84,7 @@ export default function Participant() {
           <div className="center">
             <p className="note" style={{ marginBottom: 12 }}>{T.hello(me.name)}</p>
             <div className="row" style={{ justifyContent: "center" }}>
-              <button onClick={() => go("botas")}>{T.enter}</button>
+              <button className="leave" onClick={() => go("botas")}>{T.enter}</button>
             </div>
           </div>
         </main>
@@ -176,7 +176,7 @@ export default function Participant() {
         </>
       ) : null}
 
-      <Jingle words={T.music} />
+      <Jingle words={T.music} active={view === "invitacion"} />
     </>
   );
 }
