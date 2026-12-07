@@ -98,7 +98,6 @@ export default function Participant() {
             </div>
             <Scrap seed="progress" tone="pink" rotate={-0.6} tapes={[{ c: "red", s: { top: -12, left: 24, transform: "rotate(-4deg)" } }]}>
               <p className="h">Las botas de la familia</p>
-              <p>Van {done} de {progress.length} cartas. Cada bota con regalito ya mandó su carta.</p>
               <SockRows people={progress.map((p) => ({ name: p.name.replace(/^Abuel(it)?[oa] /, ""), filled: p.done }))} />
             </Scrap>
             <div className="center">
