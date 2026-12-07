@@ -59,3 +59,17 @@ ICONS2 = {
 <path d="M60 30 v80" stroke="#fffdf6" stroke-width="1.6" opacity=".35"/>
 <path d="M96 134 v18 l6 -5 l6 5 v-18" fill="#c9a25a" stroke="{INK}" stroke-width="1.1"/></g></g>''',
 }
+ICONS2["journal_papier"] = f'''<g filter="url(#stk)"><g filter="url(#ink)">
+<path d="M58 30 h84 q5 0 5 5 v96 q0 5 -5 5 h-84z" fill="#efe4cc" stroke="{INK}" stroke-width="1.1"/>
+<path d="M54 28 h84 q5 0 5 5 v96 q0 5 -5 5 h-84 q-4 0 -4 -4 v-98 q0 -4 4 -4z" fill="#e7dcc0" stroke="{INK}" stroke-width="1.6"/>
+<path d="M50 32 v94" stroke="#6d8a74" stroke-width="7"/>
+<path d="M124 28 h14 q5 0 5 5 v96 q0 5 -5 5 h-14z" fill="url(#hy)"/>
+<path d="M96 42 Q104 58 100 78" stroke="#5b6b3c" stroke-width="1.4" fill="none"/>
+<path d="M98 50 q-14 -8 -20 2 q10 6 20 -2z" fill="#7d8f52" stroke="{INK}" stroke-width=".9"/>
+<path d="M101 58 q14 -10 22 0 q-10 8 -22 0z" fill="#7d8f52" stroke="{INK}" stroke-width=".9"/>
+<ellipse cx="88" cy="86" rx="13" ry="10" fill="#d9a83e" stroke="{INK}" stroke-width="1.2"/>
+<path d="M92 80 q5 4 3 10" stroke="{INK}" fill="none" stroke-width=".6" opacity=".6"/>
+<ellipse cx="111" cy="84" rx="12" ry="9.5" fill="#d9a83e" stroke="{INK}" stroke-width="1.2"/>
+<path d="M115 78 q5 4 3 10" stroke="{INK}" fill="none" stroke-width=".6" opacity=".6"/>
+<path d="M72 106 h56 M78 113 h44" stroke="{INK}" stroke-width="1"/>
+<path d="M96 134 v16 l6 -5 l6 5 v-16" fill="#a8453a" stroke="{INK}" stroke-width="1.1"/></g></g>'''

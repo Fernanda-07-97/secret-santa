@@ -5,6 +5,7 @@ import { rpc, lines } from "../../../lib/api";
 import { Scrap, LetterBody, Cutout, Garland, CutName, Stocking, SockDefs, DateStamp, Typewriter, Starburst } from "../../../lib/ui";
 import InvitePoster from "../../../lib/poster";
 import { PEOPLE } from "../../../lib/people";
+import Jingle from "../../../lib/jingle";
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -24,6 +25,7 @@ export default function Participant() {
   const [msg, setMsg] = useState("");
   const [justSent, setJustSent] = useState(false);
   const [popup, setPopup] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   async function load() {
     try { setMe(await rpc("me", { p_token: token })); setError(""); }
@@ -45,9 +47,9 @@ export default function Participant() {
     setBusy(true); setMsg("");
     try {
       await rpc("submit_wishlist", { p_token: token, p_wishlist: draft });
-      store.del("wish-" + token); setJustSent(true); await load();
+      store.del("wish-" + token); setJustSent(true); setEditing(false); await load();
     } catch (e) {
-      setMsg(e.code === "already_submitted" ? "Tu carta ya estaba enviada." : e.code === "empty" ? "Escribe al menos un deseo." : "No se pudo mandar. Intenta otra vez.");
+      setMsg(e.code === "already_submitted" ? "Ya pasó el 12 de diciembre: tu carta ya no se puede cambiar." : e.code === "empty" ? "Escribe al menos un deseo." : "No se pudo mandar. Intenta otra vez.");
       await load();
     }
     setBusy(false); setConfirming(false);
@@ -62,6 +64,9 @@ export default function Participant() {
   }
 
   const submitted = !!me.wishlist_at;
+  const canEdit = !!me.can_edit;
+  const writing = !submitted || editing;
+  function startEdit() { setDraft(me.wishlist || ""); setEditing(true); setJustSent(false); window.scrollTo(0, 0); }
   const progress = me.progress || [];
   const done = progress.filter((p) => p.done).length;
   const g = me.giftee;
@@ -73,7 +78,7 @@ export default function Participant() {
       <SockDefs />
       {view === "invitacion" ? (
         <main className="wrap" style={{ paddingTop: 22, gap: 18 }}>
-          <InvitePoster people={people} date={(me.event_date || "24 de diciembre").split("·")[0].trim()} deadline="12 de diciembre" />
+          <div className="invitefit"><InvitePoster people={people} date={(me.event_date || "24 de diciembre").split("·")[0].trim()} deadline="12 de diciembre" /></div>
           <div className="center">
             <p className="note" style={{ marginBottom: 12 }}>Hola, {me.name}. Esta es tu invitación.</p>
             <div className="row" style={{ justifyContent: "center" }}>
@@ -101,8 +106,8 @@ export default function Participant() {
             <div className="center">
               {submitted ? (
                 <>
-                  <p className="note">Tu carta ya está colgada en tu bota.</p>
-                  <button className="paper" onClick={() => go("carta")}>Ver mi carta</button>
+                  <p className="note">Tu carta ya está colgada en tu bota.{canEdit ? " Puedes cambiarla hasta el 12 de diciembre." : ""}</p>
+                  <button className="paper" onClick={() => go("carta")}>{canEdit ? "Ver o cambiar mi carta" : "Ver mi carta"}</button>
                 </>
               ) : (
                 <>
@@ -123,11 +128,11 @@ export default function Participant() {
             <div className="row" style={{ justifyContent: "space-between" }}>
               <button className="paper sm" onClick={() => go("botas")}>← Las botas</button>
             </div>
-            {!submitted ? (
+            {writing ? (
               <>
                 <Scrap seed="rules" tone="kraft" rotate={1} tapes={[{ c: "blue", s: { top: -10, right: 20, transform: "rotate(5deg)" } }]}>
-                  <p className="h" style={{ color: "var(--ink)" }}>Tu carta para Santa</p>
-                  <p>Escribe un deseo por renglón (puedes pegar links). Solo la puedes mandar <b>una vez</b>: después ya no se puede cambiar, así quien te regale compra con calma.</p>
+                  <p className="h" style={{ color: "var(--ink)" }}>{editing ? "Cambia tu carta" : "Tu carta para Santa"}</p>
+                  <p>Escribe un deseo por renglón (puedes pegar links). Puedes cambiarla hasta el <b>12 de diciembre</b>, el día del sorteo. Después ya queda fija, así quien te regale compra con calma.</p>
                 </Scrap>
                 <Scrap seed="letter" tone="notebook" rotate={-0.6} jag={1.6} className="notebook" tapes={[{ c: "beige", s: { top: -12, left: -18, transform: "rotate(-30deg)" } }, { c: "beige", s: { top: -12, right: -18, transform: "rotate(28deg)" } }]}>
                   <div className="letter">
@@ -139,14 +144,17 @@ export default function Participant() {
                 </Scrap>
                 <div className="center">
                   {!confirming ? (
-                    <button disabled={!count || busy} onClick={() => setConfirming(true)}>Mandar mi carta</button>
+                    <div className="row" style={{ justifyContent: "center" }}>
+                      <button disabled={!count || busy} onClick={() => setConfirming(true)}>{editing ? "Guardar cambios" : "Mandar mi carta"}</button>
+                      {editing ? <button className="paper" disabled={busy} onClick={() => setEditing(false)}>Cancelar</button> : null}
+                    </div>
                   ) : (
                     <div className="row" style={{ justifyContent: "center" }}>
                       <button disabled={busy} onClick={submit}>{busy ? "Mandando…" : `Sí, mandar ${count} ${count === 1 ? "deseo" : "deseos"}`}</button>
                       <button className="paper" disabled={busy} onClick={() => setConfirming(false)}>Seguir escribiendo</button>
                     </div>
                   )}
-                  {confirming ? <p className="note" style={{ marginTop: 10 }}>¿Segur@? Después ya no la podrás cambiar.</p> : null}
+                  {confirming ? <p className="note" style={{ marginTop: 10 }}>¿List@? Podrás cambiarla hasta el 12 de diciembre.</p> : null}
                   {msg ? <p className="err">{msg}</p> : null}
                 </div>
               </>
@@ -157,8 +165,11 @@ export default function Participant() {
                   <LetterBody text={me.wishlist} from={me.name} />
                 </Scrap>
                 <div className="center">
-                  <p className="note">{justSent ? "¡Listo! Tu bota ya tiene regalito." : "Tu carta ya no se puede cambiar."}</p>
-                  <button className="paper" onClick={() => go("botas")}>Ver las botas</button>
+                  <p className="note">{justSent ? "¡Listo! Tu bota ya tiene regalito." : canEdit ? "Puedes cambiarla hasta el 12 de diciembre." : "Tu carta ya no se puede cambiar."}</p>
+                  <div className="row" style={{ justifyContent: "center" }}>
+                    {canEdit ? <button onClick={startEdit}>Cambiar mi carta</button> : null}
+                    <button className="paper" onClick={() => go("botas")}>Ver las botas</button>
+                  </div>
                 </div>
               </>
             )}
@@ -166,7 +177,7 @@ export default function Participant() {
         </>
       ) : null}
 
-      {me.drawn ? null : null}
+      <Jingle />
     </>
   );
 }
