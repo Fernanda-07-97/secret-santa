@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { rpc, lines } from "../../../lib/api";
-import { Scrap, LetterBody, Cutout, Garland, CutName, Stocking, SockDefs, DateStamp, Typewriter, Starburst } from "../../../lib/ui";
+import { Scrap, LetterBody, Cutout, Garland, CutName, Stocking, SockRows, SockDefs, DateStamp, Typewriter, Starburst } from "../../../lib/ui";
 import InvitePoster from "../../../lib/poster";
 import { PEOPLE } from "../../../lib/people";
 import Jingle from "../../../lib/jingle";
@@ -99,9 +99,7 @@ export default function Participant() {
             <Scrap seed="progress" tone="pink" rotate={-0.6} tapes={[{ c: "red", s: { top: -12, left: 24, transform: "rotate(-4deg)" } }]}>
               <p className="h">Las botas de la familia</p>
               <p>Van {done} de {progress.length} cartas. Cada bota con regalito ya mandó su carta.</p>
-              <div className="mantel">
-                <div className="socks">{progress.map((p, i) => <Stocking key={i} i={i} name={p.name.replace(/^Abuel(it)?[oa] /, "")} filled={p.done} />)}</div>
-              </div>
+              <SockRows people={progress.map((p) => ({ name: p.name.replace(/^Abuel(it)?[oa] /, ""), filled: p.done }))} />
             </Scrap>
             <div className="center">
               {submitted ? (

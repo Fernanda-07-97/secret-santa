@@ -34,8 +34,8 @@ body { position: relative; min-height: 100vh; min-height: 100svh; }
 body::before { content: ""; position: absolute; inset: 6px; pointer-events: none; z-index: 35; border: 3px solid var(--red); box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 6px var(--red); border-radius: 10px; }
 
 /* ---------- header: lights + collage poster ---------- */
-.lights { height: 40px; overflow: hidden; position: relative; z-index: 3; margin: 10px 8px 0; }
-.lights svg { width: 100%; height: 40px; display: block; }
+.lights { height: 74px; overflow: visible; position: relative; z-index: 3; margin: 10px 14px -14px; pointer-events: none; }
+.lights svg { width: 100%; height: 74px; display: block; overflow: visible; }
 .poster { position: relative; margin: 0 0 4px; padding: 26px 22px 30px; min-height: 330px; }
 .poster-bg { position: absolute; inset: 0; background: var(--kraft); z-index: 0;
   background-image: repeating-linear-gradient(90deg, rgba(90,60,30,.07) 0 2px, transparent 2px 9px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); box-shadow: 0 3px 6px rgba(0,0,0,.2); }
@@ -143,7 +143,9 @@ label { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spa
 
 /* ---------- stockings on a mantel ---------- */
 /* a brick chimney: wreaths hang on the bricks, stockings hang from the wooden mantel shelf */
-.mantel { position: relative; padding: 14px 12px 16px; margin: 6px -6px 0; border: 2px solid var(--ink); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='32'%3E%3Crect width='60' height='32' fill='%23e8dcc0'/%3E%3Crect x='1' y='1' width='28' height='14' fill='%23a34b35'/%3E%3Crect x='31' y='1' width='28' height='14' fill='%23963f2c'/%3E%3Crect x='-14' y='17' width='28' height='14' fill='%23a85540'/%3E%3Crect x='16' y='17' width='28' height='14' fill='%239a4632'/%3E%3Crect x='46' y='17' width='28' height='14' fill='%23a85540'/%3E%3C/svg%3E"); background-size: 48px 26px; box-shadow: inset 0 0 30px rgba(40,15,5,.35); overflow: hidden; }
+.mantel { position: relative; padding: 8px 4px 6px; margin: 6px -4px 0; border-radius: 6px; background: #f6eedf; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.7), transparent 70%), repeating-linear-gradient(90deg, rgba(184,154,107,.07) 0 1px, transparent 1px 14px); box-shadow: inset 0 0 0 2px rgba(29,27,23,.12); }
+.sockrow { display: flex; justify-content: center; margin-bottom: 4px; }
+.sockcell { flex: 0 0 auto; }
 .mantel .socks { position: relative; z-index: 2; }
 .socks { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px 8px; }
 .sock { position: relative; text-align: center; }
@@ -176,7 +178,7 @@ label { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spa
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* ================= Invite poster (dinner collage) ================= */
-.poster2 { position: relative; width: 100%; aspect-ratio: 1000 / 1600; container-type: inline-size; overflow: hidden; border-radius: 6px; box-shadow: 0 6px 14px rgba(0,0,0,.3);
+.poster2 { position: relative; width: 100%; aspect-ratio: 1000 / 1470; container-type: inline-size; overflow: hidden; border-radius: 6px; box-shadow: 0 6px 14px rgba(0,0,0,.3);
   background-color: #7b3a2e; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 30%, rgba(255,190,120,.18), transparent 70%); }
 .poster2 .sstring { position: absolute; top: 0; height: 40%; width: 6%; transform: translateX(-50%); z-index: 3; }
 .poster2 .wire { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: .35cqw solid #3a2a1e; }
@@ -191,8 +193,8 @@ label { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spa
 .poster2 .pcard.left { left: 7%; background: #f3ead6; box-shadow: inset 0 0 0 .8cqw #b8322a; transform: rotate(-8deg); }
 .poster2 .pcard.right { right: auto; left: 6%; top: 34.5%; width: 25% !important; aspect-ratio: 1.55 !important; padding: 2cqw !important; font-size: 2.4cqw; transform: rotate(-5deg) !important; width: 30%; aspect-ratio: 1.3; background: #6f6a4a; color: #f3ead6; transform: rotate(6deg); box-shadow: 0 0 0 1.4cqw #e8dcc0, 0 0 0 1.8cqw rgba(0,0,0,.15); border-radius: 1cqw; outline: .5cqw dashed #e8dcc0; outline-offset: -2cqw; }
 .poster2 .pstar { position: absolute; z-index: 5; filter: drop-shadow(0 0 1cqw rgba(255,200,100,.6)); }
-.poster2 .scene { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; }
-.poster2 .proom { position: absolute; left: 0; top: 0; width: 100%; height: 48%; z-index: 0; opacity: .9; }
+.poster2 .scene { position: absolute; left: 0; right: 0; bottom: 0; height: 63%; }
+.poster2 .proom { position: absolute; left: 0; top: 1%; width: 100%; height: 40%; z-index: 0; opacity: .9; }
 .poster2 .fig { position: absolute; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; animation: sway var(--dur, 3.6s) ease-in-out var(--d, 0s) infinite alternate; }
 @keyframes sway { 0% { transform: rotate(calc(var(--tilt) * -1)) translateY(0); } 50% { transform: rotate(0deg) translateY(-.5cqw); } 100% { transform: rotate(var(--tilt)) translateY(0); } }
 /* the pasted head wobbles on its own, like a cut-out stuck on top */
@@ -200,13 +202,13 @@ label { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spa
 @keyframes nod { from { transform: rotate(-3deg) translateX(-.3cqw); } to { transform: rotate(3deg) translateX(.3cqw); } }
 .poster2 .fig img { width: 100%; height: auto; display: block; position: relative; z-index: 1; filter: drop-shadow(.3cqw .6cqw .4cqw rgba(0,0,0,.35)); }
 .poster2 .fig .pbody { width: 118%; margin-top: -34%; position: relative; z-index: 2; filter: drop-shadow(.3cqw .6cqw .4cqw rgba(0,0,0,.35)); }
-.poster2 .ptable { position: absolute; left: 4%; width: 92%; bottom: 10%; height: 28%; z-index: 5; }
-.poster2 .pfeast { position: absolute; left: 6%; width: 88%; bottom: 17%; height: 23%; z-index: 5; }
+.poster2 .ptable { position: absolute; left: 3%; width: 94%; bottom: 10%; height: 30%; z-index: 5; }
+.poster2 .pfeast { position: absolute; left: 6%; width: 88%; bottom: 18%; height: 24%; z-index: 5; }
 .poster2 .flame { animation: glow 1.4s ease-in-out infinite; }
 .poster2 .pcta { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); z-index: 8; }
 
 /* the invite fits the screen height so the whole picture is visible inside the frame */
-.invitefit { width: min(100%, calc((100svh - 150px) * .625)); margin: 0 auto; }
+.invitefit { width: min(100%, calc((100svh - 150px) * .68)); margin: 0 auto; }
 
 /* jingle bell button */
 .jbtn { position: fixed; left: 16px; bottom: 16px; z-index: 50; width: 46px; height: 46px; min-height: 0; padding: 6px; border-radius: 50%; background: var(--paper); box-shadow: 2px 2px 0 var(--ink); }
@@ -217,8 +219,10 @@ label { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spa
 @keyframes nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 
 /* string lights: switch on one by one, then twinkle like real bulbs */
+.bulb2 .halo { opacity: 0; animation: lighton .35s ease-out var(--on) forwards, twinkle var(--tw) ease-in-out var(--twd) infinite; }
 .bulb2 .lit { opacity: 0; animation: lighton .35s ease-out var(--on) forwards, twinkle var(--tw) ease-in-out var(--twd) infinite; }
-.bulb2 .lens { opacity: .45; }
+.bulb2 .lens { opacity: .55; filter: saturate(.5) brightness(.8); }
 @keyframes lighton { 0% { opacity: 0; } 40% { opacity: 1; } 60% { opacity: .3; } 100% { opacity: 1; } }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 1; } 50% { opacity: .35; } 55% { opacity: .95; } 70% { opacity: .75; } }
 .poster2 .fig[data-s="pino"] .pbody { margin-top: -12%; }
+.poster2 .fig[data-s="pino"] { margin-bottom: 1.2%; }
