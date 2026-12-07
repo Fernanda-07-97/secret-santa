@@ -12,7 +12,7 @@ def build(name, link):
 </td></tr>
 <tr><td><a href="{e(link)}"><img src="cid:att0" width="600" alt="Invitación Amico Segreto · Natale 2026" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
 <tr><td style="padding:22px 26px 8px;text-align:center;font-size:16px;line-height:24px">
-Entra a tu link personal para ver la invitación, las botas de la familia y escribir tu carta para Santa antes del <b>12 de diciembre</b>.
+Entra a tu link personal para ver la invitación, las botas de la familia y escribir tu carta para Santa antes del <b>10 de diciembre</b>.
 </td></tr>
 <tr><td align="center" style="padding:12px 26px 8px">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
@@ -24,6 +24,6 @@ Entra a tu link personal para ver la invitación, las botas de la familia y escr
 <tr><td style="padding:0 26px 24px;text-align:center;font-size:13px;color:#5e574b">Este link es solo tuyo, no lo compartas.<br>Con cariño, Fer</td></tr>
 </table></td></tr></table></body></html>'''
 def plain(name, link):
-    return f"¡Hola, {name}!\n\nEstás invitad@ al Amico Segreto · Natale 2026, nuestro intercambio de regalos. Nos vemos el 24 de diciembre en Nochebuena.\n\nEntra a tu link personal para ver la invitación, las botas de la familia y escribir tu carta para Santa antes del 12 de diciembre:\n{link}\n\nEste link es solo tuyo, no lo compartas.\n\nCon cariño, Fer"
+    return f"¡Hola, {name}!\n\nEstás invitad@ al Amico Segreto · Natale 2026, nuestro intercambio de regalos. Nos vemos el 24 de diciembre en Nochebuena.\n\nEntra a tu link personal para ver la invitación, las botas de la familia y escribir tu carta para Santa antes del 10 de diciembre:\n{link}\n\nEste link es solo tuyo, no lo compartas.\n\nCon cariño, Fer"
 if __name__ == "__main__":
     print(build(sys.argv[1], sys.argv[2]))

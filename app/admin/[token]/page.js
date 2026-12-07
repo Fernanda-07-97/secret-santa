@@ -18,7 +18,7 @@ function Person({ p, i, people, drawn, admin, origin, onChange, setMsg }) {
   const [email, setEmail] = useState(p.email);
   const [sure, setSure] = useState("");
   const link = `${origin}/p/${p.token}`;
-  const invite = `¡Hola ${p.name}! 🎄 Este es tu link personal para el Amico Segreto · Natale 2026. Ahí ves la invitación y escribes tu carta para Santa antes del 12 de diciembre: ${link}`;
+  const invite = `¡Hola ${p.name}! 🎄 Este es tu link personal para el Amico Segreto · Natale 2026. Ahí ves la invitación y escribes tu carta para Santa antes del 10 de diciembre: ${link}`;
 
   async function call(fn, args) {
     try { await rpc(fn, { p_admin: admin, ...args }); await onChange(); }
